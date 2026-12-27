@@ -4003,6 +4003,19 @@ Return Value:
     DbgPrint("Filters 0x%x\n", PacketFilters);
 #endif
 
+    //
+    // The chip otherwise accepts directed and broadcast frames even with
+    // no packet filter.  Do not receive before NDIS has a protocol filter
+    // ready, or after the last protocol has disabled reception.
+    //
+    if (PacketFilters == 0)
+    {
+        LANCE_WRITE_HARDWARE_MEMORY_USHORT(
+            Adapter->InitBlock->ModeRegister,
+            LANCE_MODE_DISABLE_RECEIVE
+        );
+    }
+
     if (PacketFilters & NDIS_PACKET_TYPE_PROMISCUOUS)
     {
         //
