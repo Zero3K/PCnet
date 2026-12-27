@@ -180,6 +180,7 @@ typedef struct _LANCE_INITIALIZATION_BLOCK {
 // Define masks to access bits in the mode register of the initialization
 // block.
 //
+#define LANCE_MODE_DISABLE_RECEIVE ((USHORT)(0x0001))
 #define LANCE_MODE_PROMISCUOUS ((USHORT)(0x8000))
 
 //

@@ -95,6 +95,13 @@ network adapter enabled. Verify that Installing Devices completes. If it
 hangs, capture the serial debug log and a KDBG backtrace; the chip ID line
 alone does not confirm that initialization completed.
 
+For early receive indications, capture the ReactOS serial log while booting
+with the adapter connected and network traffic present. Check that NDIS does
+not report `Filter is NULL` for this adapter, then verify DHCP and ping after
+protocols bind. Disable and re-enable the adapter and repeat. Also unbind and
+rebind its network protocols if the guest supports it: reception should stop
+when the last packet filter is cleared and resume after a filter is set.
+
 | # | Test | How | Pass when |
 |---|---|---|---|
 | 1 | Driver loads | Boot after install | Chip ID line in debug output; Device Manager shows no error; `sc query pcntn5m` reports RUNNING |
